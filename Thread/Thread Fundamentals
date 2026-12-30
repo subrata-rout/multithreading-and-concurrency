@@ -1,0 +1,11 @@
+
+1. What is a process?
+2. What is a thread?
+3. Process vs thread
+4. What is multithreading?
+5. Main thread in Java
+6. Creating threads using Thread class
+7. Runnable interface
+8. Thread lifecycle and states
+9. start() vs run()
+10. sleep(), join(), yield()
