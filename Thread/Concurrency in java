@@ -1,0 +1,13 @@
+1. Concurrency vs parallelism
+2. Thread safety
+3. ExecutorService
+4. Thread pools
+5. Callable vs Runnable
+6. Future
+7. CompletableFuture (Java 8)
+8. ConcurrentHashMap
+9. AtomicInteger and atomic classes
+10. ReentrantLock
+11. CountDownLatch and CyclicBarrier
+12. Semaphore
+13. BlockingQueue
