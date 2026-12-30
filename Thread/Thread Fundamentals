@@ -1,11 +1,449 @@
 
 1. What is a process?
+A process is an independent program that is currently executing in the operating system.
+For example, when you start a Java application, the operating system creates a process to execute it.
+A process has its own:
+- Memory space.
+- Heap.
+- Resources.
+- Execution context.
+- One or more threads.
+Example: When you run a Spring Boot application, the operating system runs it as a process.
+
 2. What is a thread?
+A thread is the smallest unit of execution within a process.
+A single process can contain multiple threads, and these threads can execute different tasks within the same
+application.
+
+For example, a Java application might have:
+- One thread handling an incoming HTTP request.
+- Another thread performing database operations.
+- Another thread processing background tasks.
+Threads belonging to the same process share resources such as heap memory, but each thread has its own stack and
+execution state.
+
 3. Process vs thread
+A process is an independent instance of a running application, whereas a thread is a lightweight execution unit
+within that process. Multiple threads share the process's heap memory and resources, but each thread maintains its own
+stack and execution context.
+
+Important: JVM and process relationship
+When we execute a Java application:
+1. The operating system starts a JVM process.
+2. The JVM creates the main thread.
+3. The main thread executes the main() method.
+4. Additional threads can be created by the application or JVM.
+Remember: A JVM process can contain multiple Java threads.
+
 4. What is multithreading?
+Multithreading is the ability of a program to execute multiple threads within a single process.
+
+It helps an application perform multiple tasks concurrently, improving responsiveness and resource utilisation.
+
+Real-world example: Payment application
+Imagine a customer completes a payment.
+
+Your backend application may need to:
+1. Process the payment.
+2. Update the order.
+3. Send a notification.
+4. Record audit information.
+Some of these tasks can be performed concurrently, depending on their dependencies and consistency requirements.
+
+For example, sending an email notification doesn't necessarily need to block the HTTP response after the payment has been successfully recorded.
+Advantages
+- Better application responsiveness.
+- Improved resource utilisation.
+- Concurrent task execution.
+- Better throughput for suitable workloads.
+- Can utilise multiple CPU cores.
+Disadvantages
+- Difficult debugging.
+- Race conditions.
+- Deadlocks.
+- Shared-data consistency issues.
+- Context-switching overhead.
+
 5. Main thread in Java
-6. Creating threads using Thread class
+The main thread is the first application thread created by the JVM to execute the main() method.
+Whenever we run a Java application, the JVM starts the main thread automatically.
+public class Main {
+    public static void main(String[] args) {
+
+        System.out.println("Hello Java");
+
+        System.out.println(
+            Thread.currentThread().getName()
+        );
+    }
+}
+Output:
+Hello Java
+main
+
+Understand the code
+Thread.currentThread() returns the currently executing thread.
+
+getName() returns the name of that thread.
+
+Since the main method is executing on the main thread, the output is main.
+
+Important methods
+Method	           Purpose
+currentThread()	   Returns currently executing thread
+getName()	       Returns thread name
+setName()	       Changes thread name
+getId()	           Returns thread ID (deprecated in Java 19, available in Java 8)
+isAlive()	       Checks whether a thread has started and not terminated
+getPriority()	   Returns thread priority
+isDaemon()	       Checks whether a thread is daemon
+
+Q.*
+Can we create multiple main threads?
+We can create multiple Java threads, but a normal Java application has one entry-point invocation of its main method.
+We can create additional threads from it.
+
+public class Main {
+    public static void main(String[] args) {
+
+        Thread t1 = new Thread(() ->
+            System.out.println("Thread 1")
+        );
+
+        Thread t2 = new Thread(() ->
+            System.out.println("Thread 2")
+        );
+
+        t1.start();
+        t2.start();
+    }
+}
+Here, the main thread creates two additional threads.
+
+6. How to create a thread in Java?
+This is one of the most important Java interview topics.
+
+There are two traditional approaches:
+1. Extending the Thread class.
+2. Implementing the Runnable interface.
+We will also learn anonymous classes and Java 8 lambda expressions.
+Approach 1: Extending Thread class
+We create a class that extends the Thread class and override its run() method.
+
+class MyThread extends Thread {
+
+    @Override
+    public void run() {
+        System.out.println("Child thread is running");
+    }
+}
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        MyThread t1 = new MyThread();
+
+        t1.start();
+    }
+}
+
+This requests the JVM to start a new thread. The JVM schedules it, and the new thread executes the run method.
+
+Important
+ Creating a Thread object does not automatically start a thread. We must call start().
+
+ Approach 2: Implementing Runnable interface
+ Instead of extending Thread, we implement the Runnable interface.
+
+ Runnable represents a task that can be executed by a thread.
+class MyTask implements Runnable {
+
+    @Override
+    public void run() {
+        System.out.println("Runnable task is running");
+    }
+}
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        MyTask task = new MyTask();
+
+        Thread t1 = new Thread(task);
+
+        t1.start();
+    }
+}
+
+**
+Thread vs Runnable
+Thread class	               Runnable interface
+Class	                       Functional interface
+Extend Thread	               Implement Runnable
+Cannot extend another class	   Can extend another class
+Task and thread are coupled	   Task and execution are separated
+Less flexible	               More flexible
+
+Which approach is preferred?
+Implementing Runnable is generally preferred because Java supports single inheritance. By implementing Runnable,
+our class can still extend another class.
+It also separates the task from the mechanism used to execute it.
+
+Approach 3: Anonymous Runnable class
+We can create a Runnable implementation without declaring a separate named class.
+public class Main {
+
+    public static void main(String[] args) {
+
+        Thread t1 = new Thread(new Runnable() {
+
+            @Override
+            public void run() {
+
+                System.out.println("Running using anonymous class");
+            }
+        });
+
+        t1.start();
+    }
+}
+This is useful when the task is small and we don't need a separate class.
+
+Approach 4: Java 8 Lambda expression
+Since Runnable is a functional interface with one abstract method, we can use a lambda expression.
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Thread t1 = new Thread(() -> {
+
+            System.out.println("Running using Java 8 lambda");
+
+        });
+
+        t1.start();
+    }
+}
+
+This is a concise way to implement Runnable.
+Which approach should you use?
+For most modern Java application code, prefer Runnable or a task submitted to an ExecutorService rather than extending
+Thread directly.
+
 7. Runnable interface
+
 8. Thread lifecycle and states
+
 9. start() vs run()
+Very frequently asked
+This is one of the most important differences.
+
+start():
+- Creates a new execution thread.
+- JVM schedules the thread.
+- The new thread executes run().
+- Can only be called once per Thread object.
+run():
+- Contains the task logic.
+- Calling it directly is just a normal method call.
+- Does not create a new thread.
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Thread t1 = new Thread(() -> {
+
+            System.out.println(
+                Thread.currentThread().getName()
+            );
+
+        });
+
+        t1.run();
+
+        t1.start();
+    }
+}
+main
+Thread-0
+Why?
+When we call: t1.run();
+The run method executes on the main thread.
+
+When we call: t1.start();
+A new thread is started, and the task executes there.
+
+The start method creates a new execution thread and internally leads to the execution of the run method.
+Calling run directly does not create a new thread; it executes like a normal method call on the current thread.
+
 10. sleep(), join(), yield()
+
+sleep()
+The sleep method pauses the currently executing thread for a specified duration.
+Thread.sleep(2000);
+This pauses the current thread for approximately two seconds.
+
+Important points:
+- It is a static method of Thread.
+- It can throw InterruptedException.
+- It does not release any monitor locks held by the thread.
+- It moves the thread into TIMED_WAITING.
+
+join()
+The join method makes the current thread wait until another thread completes.
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Thread t1 = new Thread(() -> {
+            System.out.println("Task 1 running");
+        });
+
+        t1.start();
+
+        try {
+            t1.join();
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+
+        System.out.println("Main completed");
+    }
+}
+Output:
+Task 1 running
+Main completed
+
+Why?
+The main thread waits for t1 to complete before printing the final message.
+
+yield()
+The yield method is a hint to the thread scheduler that the currently executing thread is willing to let other
+runnable threads execute.
+Thread.yield();
+
+Important:
+- It is static.
+- It is only a scheduling hint.
+- The scheduler may ignore it.
+- It does not guarantee that another thread will execute first.
+
+interrupt()
+The interrupt method is used to signal a thread that it should stop what it is doing or respond to an interruption.
+
+It does not forcibly terminate the thread.
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Thread t1 = new Thread(() -> {
+
+            try {
+
+                while (true) {
+                    System.out.println("Working...");
+                    Thread.sleep(1000);
+                }
+
+            } catch (InterruptedException e) {
+
+                System.out.println("Thread interrupted");
+                Thread.currentThread().interrupt();
+
+            }
+        });
+
+        t1.start();
+
+        t1.interrupt();
+    }
+}
+The thread receives an interruption signal. If it is sleeping, it receives InterruptedException.
+
+Important interview distinction: Interrupting a thread is a cooperative cancellation mechanism, not a forced stop.
+
+isAlive()
+Checks whether a thread has been started and has not yet terminated.
+Thread t1 = new Thread(() -> {
+    System.out.println("Working");
+});
+
+System.out.println(t1.isAlive());
+
+t1.start();
+
+System.out.println(t1.isAlive());
+
+The first output is false. The second can be either true or false, depending on whether the thread has already
+completed.
+
+11. Daemon thread in Java
+A daemon thread is a background thread that provides supporting services to other threads.
+
+The JVM does not wait for daemon threads to finish when all user threads have terminated.
+Real-world examples
+- Background garbage collection.
+- Background monitoring.
+- Supporting JVM services.
+Note that garbage collection is a JVM-managed activity; you don't normally create your own garbage collector thread.
+
+User thread  vs Daemon thread
+User thread	                                Daemon thread
+Performs application tasks	                Performs background support tasks
+Keeps JVM alive while running	            Does not independently keep JVM alive
+JVM waits for user threads to finish	    JVM can exit while daemon threads are running
+Default type for manually created threads	Must be explicitly marked or inherited
+
+How to create a daemon thread?
+setDaemon(true);
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Thread t1 = new Thread(() -> {
+
+            while (true) {
+                System.out.println("Daemon thread running");
+
+                try {
+                    Thread.sleep(1000);
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                    return;
+                }
+            }
+        });
+
+        t1.setDaemon(true);
+
+        System.out.println(t1.isDaemon());
+
+        t1.start();
+
+        System.out.println("Main thread completed");
+    }
+}
+
+We must call setDaemon(true) before calling start().
+
+Rule 2: A daemon thread cannot keep the JVM alive on its own.
+
+Rule 3: Daemon threads should not be used for tasks that must complete, such as critical payment processing or
+saving important business data.
+
+Rule 4: A newly created thread inherits the daemon status of its parent thread unless explicitly changed before
+starting it.
+
+**
+Can the main thread be a daemon thread?
+The JVM-created main thread starts as a user thread. You cannot convert it into a daemon thread after it has started.
+**
+What happens if the JVM shuts down while a daemon thread is executing?
+The JVM can terminate without waiting for the daemon thread. Its execution may be interrupted abruptly, so you should not rely on daemon threads for guaranteed cleanup or data persistence.
