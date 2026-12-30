@@ -1,0 +1,10 @@
+1. How to handle concurrent API requests?
+2. How to prevent duplicate payment processing?
+3. How to handle shared resources?
+4. How does Spring Boot handle multiple requests?
+5. Thread pool sizing
+6. How to troubleshoot thread leaks?
+7. How to troubleshoot deadlocks?
+8. CompletableFuture in backend applications
+9. Thread safety in singleton Spring beans
+10. Multithreading coding problems
